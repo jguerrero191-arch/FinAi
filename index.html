@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ModelPilot | AI Financial Modeling Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI-assisted finance workflow</p>
+          <h1>Build a banker-ready 3-statement model in one pass.</h1>
+          <p class="hero-text">
+            Start with revenue, growth, margins, capex, and working capital.
+            ModelPilot rolls the income statement, balance sheet, cash flow
+            statement, and DCF in real time so teams can move from blank sheet to
+            a structured first draft before the manual model build starts.
+          </p>
+        </div>
+
+        <div id="heroMetrics" class="hero-metrics"></div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel control-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Assumptions</p>
+              <h2>Drive the operating case</h2>
+            </div>
+
+            <div class="toolbar">
+              <button id="resetModelBtn" class="ghost-btn" type="button">
+                Reset model
+              </button>
+              <button id="exportExcelBtn" class="primary-btn" type="button">
+                Export Excel
+              </button>
+              <button id="exportPdfBtn" class="ghost-btn" type="button">
+                Export PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <div>
+              <p class="section-label">Quick Starts</p>
+              <h3>Use an operating template</h3>
+            </div>
+            <div id="presetButtons" class="preset-buttons"></div>
+          </div>
+
+          <div id="saveStatus" class="status-pill">Model autosaves locally.</div>
+          <div id="exportFeedback" class="feedback hidden"></div>
+
+          <div class="control-stack">
+            <section class="card control-card">
+              <div class="section-heading">
+                <div>
+                  <p class="section-label">Company Snapshot</p>
+                  <h3>Base year inputs</h3>
+                </div>
+                <p class="section-note">Monetary values are entered in millions.</p>
+              </div>
+              <div id="companyInputs" class="field-grid"></div>
+            </section>
+
+            <section class="card control-card">
+              <div class="section-heading">
+                <div>
+                  <p class="section-label">Operating Drivers</p>
+                  <h3>Forecast bridge</h3>
+                </div>
+                <p class="section-note">
+                  Revenue rolls forward from the current year and updates the full
+                  model instantly.
+                </p>
+              </div>
+              <div id="driverTableMount"></div>
+            </section>
+
+            <section class="card control-card">
+              <div class="section-heading">
+                <div>
+                  <p class="section-label">Valuation Setup</p>
+                  <h3>Core modeling assumptions</h3>
+                </div>
+                <p class="section-note">
+                  Straight-line depreciation is derived from opening PP&amp;E and
+                  forecast capex.
+                </p>
+              </div>
+              <div id="assumptionInputs" class="field-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Outputs</p>
+              <h2>Live 3-statement and DCF</h2>
+            </div>
+            <div id="statementTabs" class="tab-row"></div>
+          </div>
+
+          <div id="summaryStrip" class="summary-strip"></div>
+
+          <div class="output-grid">
+            <section class="card chart-card">
+              <div class="section-heading">
+                <div>
+                  <p class="section-label">Trajectory</p>
+                  <h3>Revenue and free cash flow</h3>
+                </div>
+              </div>
+              <div id="chartMount"></div>
+            </section>
+
+            <section class="card notes-card">
+              <div class="section-heading">
+                <div>
+                  <p class="section-label">Autopilot Readout</p>
+                  <h3>Model commentary</h3>
+                </div>
+              </div>
+              <div id="notesMount"></div>
+            </section>
+
+            <section class="card scenario-card">
+              <div class="section-heading">
+                <div>
+                  <p class="section-label">Scenario Range</p>
+                  <h3>Fast valuation brackets</h3>
+                </div>
+              </div>
+              <div id="scenarioMount"></div>
+            </section>
+
+            <section class="card sensitivity-card">
+              <div class="section-heading">
+                <div>
+                  <p class="section-label">Sensitivity</p>
+                  <h3>WACC vs. terminal growth</h3>
+                </div>
+              </div>
+              <div id="sensitivityMount"></div>
+            </section>
+          </div>
+
+          <section class="card statement-card">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Statements</p>
+                <h3>Structured output</h3>
+              </div>
+              <p class="section-note">Updates in real time as assumptions change.</p>
+            </div>
+            <div id="statementMount"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
